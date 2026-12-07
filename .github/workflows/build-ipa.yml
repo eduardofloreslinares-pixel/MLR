@@ -3,7 +3,7 @@ name: Compilar IPA de Mi Libro Rojo
 on:
   workflow_dispatch:
   push:
-    branches: [main, master]
+    branches: [main, master, feature/ajustes-dic-2026]
     paths:
       - 'LibroRojo/**'
       - 'LibroRojo.xcodeproj/**'
