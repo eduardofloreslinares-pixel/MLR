@@ -1,12 +1,20 @@
-# Libro Rojo · iOS 1.6 · build 31
+# Libro Rojo · iOS 1.6 · build 32
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
 
 ## Exportar una IPA sin firmar
 
 1. Descomprime el ZIP y sube LibroRojo, LibroRojo.xcodeproj, Tests y .github/workflows/build-ipa.yml a la raíz del repositorio. Reemplaza los archivos anteriores. Si la carpeta .github está oculta, crea el archivo de flujo en esa ruta con el contenido de workflow-para-github.txt.
-2. Si prefieres subir el ZIP entero, conserva el nombre Libro-Rojo-31.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
+2. Si prefieres subir el ZIP entero, conserva el nombre Libro-Rojo-32.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
+
+## Economía · Deslizar para registrar
+
+En Externo, elige Sumar o Restar, completa el movimiento y pulsa Revisar. Puedes volver a Editar antes de registrar. Desliza la barra hacia arriba hasta sentir el toque y suelta. Para cancelar vuelve al punto de partida. Confirmar abre una alternativa de dos toques. El gesto registra el movimiento en Libro Rojo sin transferir dinero. Editar movimientos existentes y depositar efectivo conservan sus flujos anteriores.
+
+La animación en SwiftUI adapta las tres grabaciones compartidas, en especial Pull to Send de @suriadesign. La luz inferior sigue el dedo y el borde se ilumina con la confirmación. Con Reducir movimiento se omite el vuelo de la flecha.
+
+En iPhone prueba un arrastre incompleto, uno que cruce el umbral y vuelva, un gasto válido y un ingreso en efectivo. Solo los dos últimos deben crear registros. El efectivo queda pendiente hasta depositarlo. Verifica también VoiceOver, Reducir movimiento y el botón Editar.
 
 ## Información
 
