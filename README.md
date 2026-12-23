@@ -1,1 +1,40 @@
-# MLR
+# Libro Rojo · iOS 1.6 · build 31
+
+Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Exportar una IPA sin firmar
+
+1. Descomprime el ZIP y sube LibroRojo, LibroRojo.xcodeproj, Tests y .github/workflows/build-ipa.yml a la raíz del repositorio. Reemplaza los archivos anteriores. Si la carpeta .github está oculta, crea el archivo de flujo en esa ruta con el contenido de workflow-para-github.txt.
+2. Si prefieres subir el ZIP entero, conserva el nombre Libro-Rojo-31.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
+3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
+
+## Información
+
+Pulsa la portada para registrar el primer gobierno. El mandato vigente con inicio más reciente ocupa la portada. Las fechas usan Lima y el conteo incluye el primer día. Los hechos se agregan desde el botón + de Línea temporal. Los vínculos manuales se ven en ambos sentidos. Las coincidencias por fecha muestran actividad durante el mandato, sin atribuir autoría.
+
+Proyectos conserva el historial y añade estado, inicio y plazo. La agenda reúne plazos, términos y próximos aniversarios. Las elecciones calculan porcentajes sobre los votos de las candidaturas ingresadas. Para crear un espacio toca + junto a Espacios. Mantén pulsada su tarjeta para cambiar el nombre o eliminarlo cuando esté vacío.
+
+Cada registro permite un adjunto de hasta 5 MB desde Archivos. Fotos, PDF, texto, RTF y audio se incluyen en la copia JSON y, si está vinculada, en la sincronización con Mi Central. No publiques tus copias en GitHub. Esta entrega no modifica el servidor. Una política de tamaño o compatibilidad del servidor puede impedir la sincronización.
+
+## Comportamiento y comprobaciones
+
+Los datos antiguos de Cuarteles se conservan en las copias. El primer miembro de Comando tiene la jefatura. La compra crea un avance con el precio estimado y no modifica saldos. El almacenamiento principal pasa a archivos privados de Application Support al guardar y conserva una copia anterior. La primera lectura admite los datos del build 30.
+
+Ejecuta bash Tests/run.sh para verificar la sintaxis y las pruebas del modelo. En iPhone comprueba también lo siguiente.
+
+- Crea una norma y usa Revisar con Apple Intelligence. Comprueba el texto al volver, el crecimiento del campo y que una norma guardada abra sin teclado.
+- Arrastra al último miembro al primer puesto y reinicia. Verifica que el cambio no altere los votos registrados.
+- Desliza una compra, toca Comprado y comprueba el aviso, el total y Avances.
+- Crea un mandato y una autoridad. Comprueba el gráfico, las fechas límite y los vínculos. Exporta y recupera un adjunto desde la copia. Revisa la sincronización si usas Mi Central.
+
+## Diseño nativo
+
+El sello geométrico se dibuja en Canvas. La portada combina tinta granate, lámina dorada y numeración monoespaciada. Se usan controles del sistema, tarjetas con respuesta al toque, entrada escalonada, transiciones numéricas y detalle desplegable. Se respeta Reducir movimiento en los efectos principales.
+
+Referencias de diseño consultadas para adaptar patrones a SwiftUI, sin dependencias de JavaScript:
+
+- https://reactbits.dev/ y https://ui.aceternity.com/ para movimiento escalonado y composición de la portada.
+- https://motion-primitives.com/docs/animated-number y https://www.cult-ui.com/docs/components/expandable para contadores y expansión de hechos.
+- https://animate-ui.com/ y https://libraries.dev/ para microinteracciones.
+- https://github.com/emilkowalski/skills, https://github.com/Leonxlnx/taste-skill, https://www.ui-skills.com/ y https://github.com/vercel-labs/agent-skills para ritmo y respuesta táctil.
+- https://github.com/Appllama/appllama-skills para jerarquía, tipografía dinámica y navegación nativa.
