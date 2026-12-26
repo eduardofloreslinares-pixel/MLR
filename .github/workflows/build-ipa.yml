@@ -5,7 +5,7 @@ on:
   push:
     branches: [main, master]
     paths:
-      - 'Mi-Libro-Rojo-iOS.zip'
+      - 'Libro-Rojo-34.zip.part-*'
       - '.github/workflows/build-ipa.yml'
 
 permissions:
@@ -21,12 +21,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          archive="$RUNNER_TEMP/Libro-Rojo-34.zip"
+          cat "$GITHUB_WORKSPACE/Libro-Rojo-34.zip.part-00" "$GITHUB_WORKSPACE/Libro-Rojo-34.zip.part-01" > "$archive"
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
-          echo "10350333fb5871ba07f7952f643cbae25165af170fffe5c73424620fde4dd6d5  $GITHUB_WORKSPACE/Mi-Libro-Rojo-iOS.zip" | shasum -a 256 -c -
-          ditto -x -k "$GITHUB_WORKSPACE/Mi-Libro-Rojo-iOS.zip" "$project_root"
+          echo "9690ba8e784f7d3b4076687777fdee001409d2a6e88372a6b1fb67ac22bdca07  $archive" | shasum -a 256 -c -
+          ditto -x -k "$archive" "$project_root"
           test -f "$project_root/LibroRojo.xcodeproj/project.pbxproj"
-          grep -q 'CURRENT_PROJECT_VERSION = 33;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
+          grep -q 'CURRENT_PROJECT_VERSION = 34;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
           printf 'LIBRO_PROJECT_ROOT=%s\n' "$project_root" >> "$GITHUB_ENV"
       - name: Validar modelos y migración
         run: bash "$LIBRO_PROJECT_ROOT/Tests/run.sh"
@@ -48,6 +50,10 @@ jobs:
           app="$RUNNER_TEMP/libro-rojo-build/Release-iphoneos/LibroRojo.app"
           test -x "$app/LibroRojo"
           test -f "$app/Info.plist"
+          test -f "$app/Folio/index.html"
+          test -f "$app/Folio/js/type/libro.js"
+          test -f "$app/Folio/vendor/pdfjs/pdf.worker.min.mjs"
+          test -f "$app/Folio/LICENSE"
           mkdir -p "$RUNNER_TEMP/ipa/Payload" "$GITHUB_WORKSPACE/artifacts"
           ditto "$app" "$RUNNER_TEMP/ipa/Payload/LibroRojo.app"
           (
