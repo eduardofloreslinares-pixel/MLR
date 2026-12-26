@@ -1,6 +1,28 @@
-# Libro Rojo · iOS 1.7 · build 33
+# Libro Rojo · iOS 1.8 · build 34
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Archivo fuente completo
+
+El ZIP de build 34 está dividido en dos partes por el límite de carga de GitHub. Para reconstruirlo sin alterar ningún archivo: `cat Libro-Rojo-34.zip.part-00 Libro-Rojo-34.zip.part-01 > Libro-Rojo-34.zip`. El SHA-256 del ZIP completo es `9690ba8e784f7d3b4076687777fdee001409d2a6e88372a6b1fb67ac22bdca07`. Incluye todos los recursos originales y los avisos de licencia.
+
+## Normas · build 34
+
+Toca la portada roja para abrir Normas. Desliza el estante o toca el lomo azul y luego la portada para leer Marco Común. Toca el centro de la página para volver a mostrar los controles. En la esquina superior, el menú de tres puntos abre Configuración de Folio. Los ajustes originales de Folio están en inglés. Las opciones de luz, encuadernación y tipografía se encuentran también en las barras del lector.
+
+Total, Vigentes y Derogadas abren listas nativas filtrables. Toca una norma para consultar sus correspondencias, modificarla o derogarla. El botón + inferior crea una norma. El acceso inferior Marco Común abre la edición de reglas. Los libros se componen localmente al cambiar el contenido. Cada norma vigente empieza en una página nueva, en orden de publicación descendente. Sin registros se muestra una página informativa. Las opciones de estilo conservan los saltos de página obligatorios.
+
+La copia JSON de Libro Rojo contiene las normas y reglas originales. Las anotaciones y los ajustes de Folio usan el almacenamiento de WebKit en el dispositivo. La copia ZIP de Folio es independiente y contiene texto y PDF privados. Al restaurar solo se combinan las marcas de los tomos con el mismo contenido. Para evitar que las notas se atribuyan a otra norma, las páginas se relacionan por identificador y posición dentro de cada norma. Al editar un texto, las marcas manuscritas pueden desplazarse. Al eliminar una página o derogar una norma, sus marcas salen de la edición activa. Exporta la copia Folio si deseas conservar la edición anterior.
+
+El lector usa WKWebView y un origen local 127.0.0.1 para cargar los módulos y recursos estáticos de la aplicación. Las normas se entregan con la API de WebKit. No se necesita el sitio remoto. El catálogo externo y la importación o eliminación arbitraria de libros están desactivados. Si WebGL no está disponible, siguen funcionando los contadores y las listas nativas.
+
+## Integración de Folio
+
+Folio © 2026 proclus381, https://github.com/proclus381/folio, revisión 1a4b5ab22fdd4788951b8c64538ca834d533693c. Se incluyen el código fuente del lector, sus dependencias y los avisos y términos originales en LibroRojo/Folio/COPYRIGHT y LICENSE (GPLv3). Cambios del 26 de diciembre de 2026 en index.html, js/main.js, js/library.js, js/type/worker.js y js/type/compose.js. Se añadieron js/libro.js y js/type/libro.js para la integración y la composición por norma. Conserva las licencias de las fuentes y bibliotecas incluidas. Se pueden consultar en las carpetas fonts, assets/type y vendor.
+
+## Comprobación en iPhone
+
+Después de compilar, verifica en modo avión las dos portadas, cambios de orientación y gestos. Prueba una ley corta, otra larga y una tercera corta. Deroga la segunda y verifica que Total la conserva, Vigentes la excluye y Derogadas la muestra. Cierra y abre la app y comprueba los ajustes. La prueba automática de Swift se ejecuta con bash Tests/run.sh. Las pruebas del lector en navegador usan datos de ejemplo y no sustituyen la prueba de WebKit en un dispositivo.
 
 ## Novedades del build 33
 
@@ -14,7 +36,7 @@ Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Ante
 ## Exportar una IPA sin firmar
 
 1. Descomprime el ZIP y sube LibroRojo, LibroRojo.xcodeproj, Tests y .github/workflows/build-ipa.yml a la raíz del repositorio. Reemplaza los archivos anteriores. Si la carpeta .github está oculta, crea el archivo de flujo en esa ruta con el contenido de workflow-para-github.txt.
-2. Si prefieres subir el ZIP entero, conserva el nombre Mi-Libro-Rojo-iOS.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
+2. Si prefieres subir el ZIP entero, conserva el nombre Libro-Rojo-34.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
