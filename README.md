@@ -1,11 +1,20 @@
-# Libro Rojo · iOS 1.6 · build 32
+# Libro Rojo · iOS 1.7 · build 33
 
 Proyecto SwiftUI para iOS 26. Conserva el identificador com.libro.rojo.ios. Antes de instalar, exporta una copia JSON desde el menú de la versión anterior. Usa la misma identidad de firma y evita desinstalar la app.
+
+## Novedades del build 33
+
+- En Militar → Comando, el primer miembro de la Junta Militar es el Jefe Supremo. El borrado se recuerda por identificador. Una lista vacía en una copia válida se respeta al iniciar. Si una versión anterior ya guardó miembros restaurados, hay que borrarlos una última vez.
+- La línea temporal incluye Periódico y ordena de más reciente a más antiguo por instante. Las horas se muestran en Lima. Las fechas sin hora quedan al final de su día, sin inventar una hora visible.
+- En Información, mantén pulsada una tarjeta y arrástrala sobre otra. El borde dorado indica el destino. El orden se guarda en el libro y se incluye en la exportación JSON.
+- Objetos sagrados permite registrar ubicación, motivo, origen y cuidados. En Datos importantes escribe un nombre y un valor, por ejemplo «Talla de short» y «XL». En Rituales personales usa una línea por ítem o paso. Las marcas de progreso duran mientras tienes abierto el ritual. Puedes reiniciar cada lista.
+- Las fichas personales pertenecen al libro y siguen su configuración de sincronización. Las copias JSON también contienen estos datos.
+- Para verificar en iOS, borra el último miembro y vuelve a abrir la app antes y después de sincronizar. Prueba también el arrastre con un espacio propio y la navegación con VoiceOver y Reducir movimiento.
 
 ## Exportar una IPA sin firmar
 
 1. Descomprime el ZIP y sube LibroRojo, LibroRojo.xcodeproj, Tests y .github/workflows/build-ipa.yml a la raíz del repositorio. Reemplaza los archivos anteriores. Si la carpeta .github está oculta, crea el archivo de flujo en esa ruta con el contenido de workflow-para-github.txt.
-2. Si prefieres subir el ZIP entero, conserva el nombre Libro-Rojo-32.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
+2. Si prefieres subir el ZIP entero, conserva el nombre Mi-Libro-Rojo-iOS.zip en la raíz y coloca también el nuevo workflow fuera del ZIP en .github/workflows/build-ipa.yml. Si están las dos versiones, el workflow prioriza ese ZIP. Retíralo si vas a editar las fuentes sueltas.
 3. En Actions abre «Compilar IPA de Mi Libro Rojo». Un push a main o master activa la compilación. También puedes usar Run workflow. Descarga el artefacto Mi-Libro-Rojo-iOS y extrae Mi-Libro-Rojo.ipa. Firma la IPA antes de instalarla.
 
 ## Economía · Deslizar para registrar
