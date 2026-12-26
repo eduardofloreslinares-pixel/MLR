@@ -23,9 +23,10 @@ jobs:
           set -euo pipefail
           project_root="$RUNNER_TEMP/libro-rojo-source"
           mkdir -p "$project_root"
+          echo "10350333fb5871ba07f7952f643cbae25165af170fffe5c73424620fde4dd6d5  $GITHUB_WORKSPACE/Mi-Libro-Rojo-iOS.zip" | shasum -a 256 -c -
           ditto -x -k "$GITHUB_WORKSPACE/Mi-Libro-Rojo-iOS.zip" "$project_root"
           test -f "$project_root/LibroRojo.xcodeproj/project.pbxproj"
-          grep -q 'CURRENT_PROJECT_VERSION = 32;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
+          grep -q 'CURRENT_PROJECT_VERSION = 33;' "$project_root/LibroRojo.xcodeproj/project.pbxproj"
           printf 'LIBRO_PROJECT_ROOT=%s\n' "$project_root" >> "$GITHUB_ENV"
       - name: Validar modelos y migración
         run: bash "$LIBRO_PROJECT_ROOT/Tests/run.sh"
